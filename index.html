@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>DkvcxSpeedshopCatalogPart</title>
+    <title>DkvcxPartCatalog</title>
     <!-- FontAwesome untuk Ikon -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <!-- Google Fonts -->
@@ -1550,7 +1550,7 @@
         renderCart();
     }
 
-    // FUNGSI CHECKOUT -> KE WHATSAPP DENGAN LIST PRODUK, HARGA MASING-MASING & TOTAL SEMUA
+    // FUNGSI CHECKOUT -> KE WHATSAPP & KOSONGKAN KERANJANG SETELAH DIKLIK
     function checkoutWhatsApp() {
         if (cart.length === 0) return;
 
@@ -1568,6 +1568,14 @@
 
         const waUrl = `https://wa.me/${ADMIN_WHATSAPP}?text=${encodeURIComponent(pesan)}`;
         window.open(waUrl, '_blank');
+
+        // Kosongkan keranjang dan simpan ke localStorage agar saat kembali ke web sudah kosong
+        cart = [];
+        saveCart();
+        if (currentView === 'cart') {
+            renderCart();
+        }
+        showToast("Checkout dikirim! Keranjang dikosongkan.");
     }
 
     function showToast(text) {
