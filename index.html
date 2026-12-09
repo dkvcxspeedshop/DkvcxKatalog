@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>DkvcxPartCatalog</title>
+    <title>DkvcxSpeedshopCatalogParts</title>
     <!-- FontAwesome untuk Ikon -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <!-- Google Fonts -->
@@ -962,6 +962,80 @@
             }
         }
 
+
+        /* DISKON VIEW */
+        .discount-view {
+            padding: 10px 14px 25px;
+        }
+        .discount-header-card {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 16px;
+            padding: 14px 16px;
+            border-radius: 20px;
+            background: linear-gradient(165deg, rgba(255, 255, 255, 0.13) 0%, rgba(255, 255, 255, 0.05) 100%);
+            border: 1px solid var(--glass-border);
+            box-shadow: inset 0 1px 0 var(--glass-highlight);
+        }
+        .discount-header-card i {
+            font-size: 24px;
+            color: #60a5fa;
+        }
+        .discount-header-card h2 {
+            font-size: 18px;
+            font-weight: 700;
+        }
+        .discount-header-card p {
+            font-size: 12px;
+            color: var(--text-gray);
+        }
+        .discount-empty-box {
+            text-align: center;
+            padding: 46px 20px;
+            border-radius: 22px;
+            background: linear-gradient(165deg, rgba(255, 255, 255, 0.11) 0%, rgba(255, 255, 255, 0.04) 100%);
+            border: 1px solid var(--card-border);
+            color: rgba(241, 245, 249, 0.82);
+            font-size: 14px;
+            font-weight: 500;
+            line-height: 1.6;
+            box-shadow: inset 0 1px 0 var(--glass-highlight);
+        }
+        .discount-price-group {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+            margin-bottom: 10px;
+        }
+        .price-original-strike {
+            font-size: 11px;
+            font-weight: 500;
+            color: rgba(241, 245, 249, 0.55);
+            text-decoration: line-through;
+        }
+        .price-discounted {
+            font-size: 13px;
+            font-weight: 700;
+            color: #60a5fa;
+        }
+        .discount-badge-tag {
+            display: inline-block;
+            align-self: flex-start;
+            font-size: 10px;
+            font-weight: 700;
+            color: #bfdbfe;
+            background: rgba(37, 99, 235, 0.28);
+            border: 1px solid rgba(147, 197, 253, 0.45);
+            padding: 2px 7px;
+            border-radius: 999px;
+            margin-bottom: 6px;
+        }
+        .bottom-nav .nav-item {
+            width: 24%;
+            padding: 5px 2px;
+        }
+
     </style>
 </head>
 <body>
@@ -1114,6 +1188,18 @@
     </div>
     </div>
 
+    <!-- 5. HALAMAN DISKON -->
+    <div id="view-discount" class="discount-view view-page hidden">
+        <div class="discount-header-card">
+            <i class="fas fa-tags"></i>
+            <div>
+                <h2>Info Diskon Part</h2>
+                <p>Harga spesial part pilihan hari ini</p>
+            </div>
+        </div>
+        <div id="discountContent"></div>
+    </div>
+
     <!-- TOAST NOTIFIKASI -->
     <div class="toast" id="toastMsg">Produk ditambahkan ke keranjang!</div>
 
@@ -1122,6 +1208,10 @@
         <button class="nav-item active" id="nav-catalog" onclick="switchView('catalog')">
             <i class="fas fa-th-large"></i>
             <span>Catalog</span>
+        </button>
+        <button class="nav-item" id="nav-discount" onclick="switchView('discount')">
+            <i class="fas fa-tags"></i>
+            <span>Diskon</span>
         </button>
         <button class="nav-item" id="nav-cart" onclick="switchView('cart')">
             <span class="nav-badge" id="navCartBadge">0</span>
@@ -1160,6 +1250,9 @@
             id: 1,
             name: "Elegy Front Bumper",
             price: 350000,
+            discountPrice: 280000,
+            discountStart: "2026-12-01T00:00:00+07:00",
+            discountEnd: "2026-12-20T23:59:59+07:00",
             category: "all",
             images: [
                 "elegy-front-bumper-1.png",
@@ -1170,6 +1263,9 @@
             id: 2,
             name: "Knalpot Herex Racing Stainless",
             price: 650000,
+            discountPrice: 545000,
+            discountStart: "2026-12-01T00:00:00+07:00",
+            discountEnd: "2026-12-20T23:59:59+07:00",
             category: "herex",
             images: [
                 "knalpot-herex-1.png",
@@ -1180,6 +1276,9 @@
             id: 3,
             name: "Pulley Custom Matic Racing",
             price: 320000,
+            discountPrice: 265000,
+            discountStart: "2026-12-01T00:00:00+07:00",
+            discountEnd: "2026-12-20T23:59:59+07:00",
             category: "matic",
             images: [
                 "pulley-matic-1.png",
@@ -1187,6 +1286,29 @@
             ]
         }
     ];
+
+    function hasActiveDiscount(product) {
+        if (!product || typeof product.discountPrice !== 'number' || product.discountPrice >= product.price) {
+            return false;
+        }
+        const now = new Date();
+        if (product.discountStart && now < new Date(product.discountStart)) {
+            return false;
+        }
+        if (product.discountEnd && now > new Date(product.discountEnd)) {
+            return false;
+        }
+        return true;
+    }
+
+    function getEffectivePrice(product) {
+        return hasActiveDiscount(product) ? product.discountPrice : product.price;
+    }
+
+    function getDiscountPercent(product) {
+        if (!hasActiveDiscount(product)) return 0;
+        return Math.round(((product.price - product.discountPrice) / product.price) * 100);
+    }
 
     // STATE APLIKASI
     let currentView = 'catalog';
@@ -1282,7 +1404,14 @@
                         <img src="${product.images[0]}" alt="${product.name}">
                     </div>
                     <div class="product-name">${product.name}</div>
-                    <div class="product-price">${formatRupiah(product.price)}</div>
+                    ${hasActiveDiscount(product) ? `
+                        <div class="discount-price-group">
+                            <span class="price-original-strike">${formatRupiah(product.price)}</span>
+                            <span class="price-discounted">${formatRupiah(product.discountPrice)}</span>
+                        </div>
+                    ` : `
+                        <div class="product-price">${formatRupiah(product.price)}</div>
+                    `}
                 </div>
                 <button class="btn-detail" onclick="openDetail(${product.id})">
                     Detail <i class="fas fa-chevron-right" style="font-size:11px;"></i>
@@ -1307,6 +1436,7 @@
     // NAVIGASI HALAMAN SMOOTH (MASUK MENU DETAIL & KELUAR DARI MENU APAPUN)
     const viewDepth = {
         catalog: 0,
+        discount: 1,
         about: 1,
         cart: 1,
         detail: 2
@@ -1333,6 +1463,9 @@
         } else if (viewName === 'cart') {
             document.getElementById('nav-cart').classList.add('active');
             renderCart();
+        } else if (viewName === 'discount') {
+            document.getElementById('nav-discount').classList.add('active');
+            renderDiscount();
         } else if (viewName === 'about') {
             document.getElementById('nav-about').classList.add('active');
         }
@@ -1350,7 +1483,7 @@
             viewSwitchTimer = null;
         }
 
-        const allViews = ['catalog', 'detail', 'cart', 'about'];
+        const allViews = ['catalog', 'detail', 'cart', 'about', 'discount'];
         const prevEl = document.getElementById('view-' + prevView);
         const targetEl = document.getElementById('view-' + viewName);
 
@@ -1392,6 +1525,48 @@
         }
     }
 
+    // RENDER HALAMAN DISKON (OTOMATIS HILANG JIKA TANGGAL SELESAI TERLEWATI)
+    function renderDiscount() {
+        const container = document.getElementById('discountContent');
+        const activeItems = products.filter(p => hasActiveDiscount(p));
+
+        if (activeItems.length === 0) {
+            container.innerHTML = `
+                <div class="discount-empty-box">
+                    <i class="fas fa-tag" style="font-size:32px; color:#60a5fa; margin-bottom:10px; display:block;"></i>
+                    <p>belum ada diskon part hari ini, cek lagi besok</p>
+                </div>
+            `;
+            return;
+        }
+
+        container.innerHTML = '<div class="product-grid" id="discountGrid"></div>';
+        const grid = document.getElementById('discountGrid');
+
+        activeItems.forEach(product => {
+            const pct = getDiscountPercent(product);
+            const card = document.createElement('div');
+            card.className = 'product-card';
+            card.innerHTML = `
+                <div>
+                    <div class="product-img-wrap" onclick="openDetail(${product.id})" style="cursor:pointer;">
+                        <img src="${product.images[0]}" alt="${product.name}">
+                    </div>
+                    <span class="discount-badge-tag">Diskon ${pct}%</span>
+                    <div class="product-name">${product.name}</div>
+                    <div class="discount-price-group">
+                        <span class="price-original-strike">${formatRupiah(product.price)}</span>
+                        <span class="price-discounted">${formatRupiah(product.discountPrice)}</span>
+                    </div>
+                </div>
+                <button class="btn-detail" onclick="openDetail(${product.id})">
+                    Detail <i class="fas fa-chevron-right" style="font-size:11px;"></i>
+                </button>
+            `;
+            grid.appendChild(card);
+        });
+    }
+
     // BUKA HALAMAN DETAIL PRODUK
     function openDetail(productId) {
         selectedProduct = products.find(p => p.id === productId);
@@ -1399,7 +1574,14 @@
 
         currentSlideIndex = 0;
         document.getElementById('detailTitle').innerText = selectedProduct.name;
-        document.getElementById('detailPrice').innerText = formatRupiah(selectedProduct.price);
+        const effectivePrice = getEffectivePrice(selectedProduct);
+        if (hasActiveDiscount(selectedProduct)) {
+            document.getElementById('detailPrice').innerHTML =
+                `<span style="text-decoration:line-through; color:rgba(241,245,249,0.55); font-weight:500; margin-right:6px;">${formatRupiah(selectedProduct.price)}</span>` +
+                `<span>${formatRupiah(effectivePrice)}</span>`;
+        } else {
+            document.getElementById('detailPrice').innerText = formatRupiah(effectivePrice);
+        }
 
         updateSlider();
         switchView('detail');
@@ -1430,29 +1612,31 @@
         updateSlider();
     }
 
-    // FUNGSI BELI SEKARANG -> LANGSUNG KE WHATSAPP ADMIN
+    // FUNGSI BELI SEKARANG -> LANGSUNG KE WHATSAPP ADMIN (MENGIKUTI HARGA DISKON AKTIF)
     function buyNowWhatsApp() {
         if (!selectedProduct) return;
+        const finalPrice = getEffectivePrice(selectedProduct);
         const pesan = `Halo min, mau buy part:\n\n` +
                       `• Produk: *${selectedProduct.name}*\n` +
-                      `• Harga: *${formatRupiah(selectedProduct.price)}*`;
+                      `• Harga: *${formatRupiah(finalPrice)}*`;
 
         const waUrl = `https://wa.me/${ADMIN_WHATSAPP}?text=${encodeURIComponent(pesan)}`;
         window.open(waUrl, '_blank');
     }
 
-    // FUNGSI TAMBAH KE KERANJANG -> MASUK MENU KERANJANG
+    // FUNGSI TAMBAH KE KERANJANG -> MASUK MENU KERANJANG (MENGIKUTI HARGA DISKON AKTIF)
     function addToCartFromDetail() {
         if (!selectedProduct) return;
+        const finalPrice = getEffectivePrice(selectedProduct);
 
-        const existingIndex = cart.findIndex(item => item.id === selectedProduct.id);
+        const existingIndex = cart.findIndex(item => item.id === selectedProduct.id && item.price === finalPrice);
         if (existingIndex > -1) {
             cart[existingIndex].qty += 1;
         } else {
             cart.push({
                 id: selectedProduct.id,
                 name: selectedProduct.name,
-                price: selectedProduct.price,
+                price: finalPrice,
                 image: selectedProduct.images[0],
                 qty: 1
             });
