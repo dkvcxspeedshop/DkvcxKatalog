@@ -1036,6 +1036,132 @@
             padding: 5px 2px;
         }
 
+
+        /* SMOOTH PART FILTER & GRID TRANSITIONS */
+        .product-grid {
+            transition: opacity 0.2s cubic-bezier(0.22, 1, 0.36, 1), transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .product-grid.is-filtering {
+            opacity: 0;
+            transform: translate3d(0, 8px, 0) scale(0.99);
+        }
+        @keyframes cardPopIn {
+            0% {
+                opacity: 0;
+                transform: translate3d(0, 12px, 0) scale(0.97);
+            }
+            100% {
+                opacity: 1;
+                transform: translate3d(0, 0, 0) scale(1);
+            }
+        }
+        .product-card.card-animate {
+            animation: cardPopIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+        }
+        .main-slider img {
+            cursor: zoom-in;
+        }
+
+        /* LIQUID GLASS IMAGE LIGHTBOX (ORIGINAL / FULL SIZE VIEW) */
+        .img-lightbox-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(3, 6, 14, 0.68);
+            backdrop-filter: blur(18px) saturate(155%);
+            -webkit-backdrop-filter: blur(18px) saturate(155%);
+            z-index: 500;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 18px;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .img-lightbox-backdrop.is-open {
+            opacity: 1;
+            pointer-events: auto;
+        }
+        .img-lightbox-frame {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            max-width: min(94vw, 960px);
+            max-height: 88vh;
+            padding: 10px;
+            border-radius: 26px;
+            background: linear-gradient(165deg, rgba(255, 255, 255, 0.18) 0%, rgba(18, 26, 44, 0.72) 100%);
+            border: 1px solid rgba(255, 255, 255, 0.36);
+            box-shadow:
+                0 24px 64px rgba(0, 0, 0, 0.65),
+                0 0 0 1px rgba(147, 197, 253, 0.18),
+                inset 0 1px 0 rgba(255, 255, 255, 0.55);
+            backdrop-filter: blur(16px) saturate(160%);
+            -webkit-backdrop-filter: blur(16px) saturate(160%);
+            transform: scale(0.92) translate3d(0, 12px, 0);
+            opacity: 0;
+            transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .img-lightbox-backdrop.is-open .img-lightbox-frame {
+            transform: scale(1) translate3d(0, 0, 0);
+            opacity: 1;
+        }
+        .img-lightbox-frame img {
+            display: block;
+            width: auto;
+            height: auto;
+            max-width: 100%;
+            max-height: calc(88vh - 20px);
+            border-radius: 18px;
+            object-fit: contain;
+            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+        }
+        .img-lightbox-close {
+            position: absolute;
+            top: -12px;
+            right: -12px;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            border: 1px solid rgba(255, 255, 255, 0.38);
+            background: linear-gradient(180deg, rgba(30, 41, 59, 0.9) 0%, rgba(15, 23, 42, 0.95) 100%);
+            color: #ffffff;
+            font-size: 14px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow:
+                0 8px 20px rgba(0, 0, 0, 0.45),
+                inset 0 1px 0 rgba(255, 255, 255, 0.45);
+            transition: transform 0.18s ease, background 0.2s ease;
+        }
+        .img-lightbox-close:hover {
+            transform: scale(1.06);
+            background: rgba(37, 99, 235, 0.85);
+        }
+        .img-lightbox-caption {
+            position: fixed;
+            bottom: 18px;
+            left: 50%;
+            transform: translateX(-50%);
+            padding: 7px 16px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 600;
+            color: #f8fafc;
+            background: rgba(15, 23, 42, 0.72);
+            border: 1px solid rgba(255, 255, 255, 0.26);
+            backdrop-filter: blur(12px) saturate(140%);
+            -webkit-backdrop-filter: blur(12px) saturate(140%);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.32);
+            white-space: nowrap;
+            max-width: 90vw;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
     </style>
 </head>
 <body>
@@ -1100,7 +1226,7 @@
         <div class="main-slider">
             <span class="slide-counter" id="slideCounter">1/2</span>
             <button class="slider-arrow prev" onclick="changeSlide(-1)"><i class="fas fa-chevron-left"></i></button>
-            <img id="detailMainImg" src="" alt="Product Image">
+            <img id="detailMainImg" src="" alt="Product Image" onclick="openImageLightbox()" title="Ketuk untuk melihat ukuran asli">
             <button class="slider-arrow next" onclick="changeSlide(1)"><i class="fas fa-chevron-right"></i></button>
         </div>
 
@@ -1198,6 +1324,17 @@
             </div>
         </div>
         <div id="discountContent"></div>
+    </div>
+
+    <!-- MODAL GAMBAR UKURAN ASLI (LIQUID GLASS + BLUR) -->
+    <div class="img-lightbox-backdrop hidden" id="imageLightboxBackdrop" onclick="closeImageLightbox()">
+        <div class="img-lightbox-frame" onclick="event.stopPropagation()">
+            <button class="img-lightbox-close" onclick="closeImageLightbox()" aria-label="Tutup Preview Gambar">
+                <i class="fas fa-times"></i>
+            </button>
+            <img id="imageLightboxImg" src="" alt="Preview Part">
+        </div>
+        <div class="img-lightbox-caption" id="imageLightboxCaption">Ketuk di luar gambar untuk menutup</div>
     </div>
 
     <!-- TOAST NOTIFIKASI -->
@@ -1392,8 +1529,10 @@
         return "Rp " + angka.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
     }
 
-    // RENDER KATALOG PRODUK
-    function renderProducts() {
+    // RENDER KATALOG PRODUK DENGAN TRANSISI SMOOTH
+    let categoryAnimTimer = null;
+
+    function renderProducts(animateCards = false) {
         const grid = document.getElementById('productGrid');
         const keyword = document.getElementById('searchInput').value.toLowerCase();
         grid.innerHTML = '';
@@ -1404,9 +1543,12 @@
             return matchCat && matchSearch;
         });
 
-        filtered.forEach(product => {
+        filtered.forEach((product, idx) => {
             const card = document.createElement('div');
-            card.className = 'product-card';
+            card.className = animateCards ? 'product-card card-animate' : 'product-card';
+            if (animateCards) {
+                card.style.animationDelay = `${Math.min(idx * 35, 210)}ms`;
+            }
             card.innerHTML = `
                 <div>
                     <div class="product-img-wrap" onclick="openDetail(${product.id})" style="cursor:pointer;">
@@ -1431,12 +1573,67 @@
     }
 
     function setCategory(cat) {
+        if (currentCategory === cat) return;
         currentCategory = cat;
         document.getElementById('pill-all').classList.toggle('active', cat === 'all');
         document.getElementById('pill-herex').classList.toggle('active', cat === 'herex');
         document.getElementById('pill-matic').classList.toggle('active', cat === 'matic');
-        renderProducts();
+
+        const grid = document.getElementById('productGrid');
+        if (categoryAnimTimer) clearTimeout(categoryAnimTimer);
+        grid.classList.add('is-filtering');
+        categoryAnimTimer = setTimeout(() => {
+            renderProducts(true);
+            grid.classList.remove('is-filtering');
+            categoryAnimTimer = null;
+        }, 120);
     }
+
+    // LIGHTBOX GAMBAR ASLI DENGAN OUTLINE LIQUID GLASS & LATAR BELAKANG BLUR
+    let lightboxHideTimer = null;
+
+    function openImageLightbox() {
+        if (!selectedProduct || !selectedProduct.images || !selectedProduct.images.length) return;
+        const backdrop = document.getElementById('imageLightboxBackdrop');
+        const imgEl = document.getElementById('imageLightboxImg');
+        const capEl = document.getElementById('imageLightboxCaption');
+        const currentImg = selectedProduct.images[currentSlideIndex];
+
+        if (lightboxHideTimer) {
+            clearTimeout(lightboxHideTimer);
+            lightboxHideTimer = null;
+        }
+
+        imgEl.src = currentImg;
+        imgEl.alt = `${selectedProduct.name} (${currentSlideIndex + 1}/${selectedProduct.images.length})`;
+        capEl.textContent = `${selectedProduct.name} • ${currentSlideIndex + 1}/${selectedProduct.images.length}`;
+
+        backdrop.classList.remove('hidden');
+        requestAnimationFrame(() => {
+            requestAnimationFrame(() => {
+                backdrop.classList.add('is-open');
+            });
+        });
+    }
+
+    function closeImageLightbox() {
+        const backdrop = document.getElementById('imageLightboxBackdrop');
+        backdrop.classList.remove('is-open');
+        if (lightboxHideTimer) clearTimeout(lightboxHideTimer);
+        lightboxHideTimer = setTimeout(() => {
+            backdrop.classList.add('hidden');
+            lightboxHideTimer = null;
+        }, 260);
+    }
+
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+            const backdrop = document.getElementById('imageLightboxBackdrop');
+            if (backdrop && !backdrop.classList.contains('hidden')) {
+                closeImageLightbox();
+            }
+        }
+    });
 
     function filterProducts() {
         renderProducts();
