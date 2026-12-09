@@ -14,16 +14,16 @@
             --bg-dark: #070b14;
             --glass-surface: rgba(255, 255, 255, 0.08);
             --glass-surface-strong: rgba(255, 255, 255, 0.14);
-            --glass-border: rgba(255, 255, 255, 0.22);
-            --glass-highlight: rgba(255, 255, 255, 0.36);
-            --card-bg: rgba(255, 255, 255, 0.08);
-            --card-border: rgba(255, 255, 255, 0.20);
+            --glass-border: rgba(255, 255, 255, 0.20);
+            --glass-highlight: rgba(255, 255, 255, 0.30);
+            --card-bg: rgba(22, 30, 48, 0.72);
+            --card-border: rgba(255, 255, 255, 0.18);
             --primary-blue: #2563eb;
             --primary-blue-hover: #3b82f6;
             --text-white: #f8fafc;
             --text-gray: rgba(241, 245, 249, 0.72);
-            --nav-bg: rgba(16, 22, 36, 0.56);
-            --glass-blur: blur(22px) saturate(185%) contrast(1.06);
+            --nav-bg: rgba(16, 22, 36, 0.82);
+            --glass-blur-light: blur(10px) saturate(140%);
         }
 
         * {
@@ -37,9 +37,8 @@
         body {
             background-color: #060913;
             background-image:
-                radial-gradient(circle at 12% 14%, rgba(37, 99, 235, 0.26), transparent 42%),
-                radial-gradient(circle at 88% 18%, rgba(56, 189, 248, 0.22), transparent 44%),
-                radial-gradient(circle at 50% 82%, rgba(168, 85, 247, 0.18), transparent 48%),
+                radial-gradient(circle at 15% 15%, rgba(37, 99, 235, 0.22), transparent 45%),
+                radial-gradient(circle at 85% 20%, rgba(56, 189, 248, 0.18), transparent 45%),
                 linear-gradient(165deg, #070b14 0%, #0d1322 55%, #070a12 100%);
             color: var(--text-white);
             display: flex;
@@ -47,27 +46,19 @@
             min-height: 100vh;
         }
 
-        /* Container utama bergaya iOS Liquid Glass */
         .app-container {
             width: 100%;
             max-width: 480px;
             min-height: 100vh;
-            background:
-                radial-gradient(circle at 18% 12%, rgba(37, 99, 235, 0.22), transparent 40%),
-                radial-gradient(circle at 85% 24%, rgba(56, 189, 248, 0.18), transparent 42%),
-                radial-gradient(circle at 30% 78%, rgba(56, 189, 248, 0.14), transparent 46%),
-                rgba(13, 18, 30, 0.78);
+            background: rgba(13, 18, 30, 0.88);
             position: relative;
             padding-bottom: 96px;
             box-shadow:
-                0 24px 60px rgba(0, 0, 0, 0.72),
+                0 20px 50px rgba(0, 0, 0, 0.65),
                 inset 0 1px 0 var(--glass-highlight);
             overflow-x: hidden;
-            backdrop-filter: var(--glass-blur);
-            -webkit-backdrop-filter: var(--glass-blur);
         }
 
-        /* HEADER LIQUID GLASS */
         header {
             display: flex;
             align-items: center;
@@ -75,20 +66,21 @@
             padding: 13px 18px;
             margin: 10px 14px 6px;
             border-radius: 22px;
-            background: linear-gradient(180deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.05) 100%);
+            background: linear-gradient(180deg, rgba(30, 41, 66, 0.84) 0%, rgba(18, 25, 42, 0.78) 100%);
             border: 1px solid var(--glass-border);
             box-shadow:
-                0 10px 28px rgba(0, 0, 0, 0.35),
+                0 8px 22px rgba(0, 0, 0, 0.30),
                 inset 0 1px 0 var(--glass-highlight);
-            backdrop-filter: var(--glass-blur);
-            -webkit-backdrop-filter: var(--glass-blur);
+            backdrop-filter: var(--glass-blur-light);
+            -webkit-backdrop-filter: var(--glass-blur-light);
             position: sticky;
             top: 10px;
             z-index: 100;
+            transform: translateZ(0);
         }
 
         .header-btn {
-            background: rgba(255, 255, 255, 0.08);
+            background: rgba(255, 255, 255, 0.09);
             border: 1px solid rgba(255, 255, 255, 0.16);
             color: var(--text-white);
             font-size: 18px;
@@ -99,24 +91,70 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25);
-            transition: transform 0.18s ease, background 0.2s ease;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22);
+            transition: transform 0.16s ease, background 0.18s ease;
         }
         .header-btn:active {
             transform: scale(0.94);
             background: rgba(255, 255, 255, 0.16);
         }
 
-        /* SIDE DRAWER SETENGAH LAYAR DI KIRI (LIQUID GLASS) */
+        .view-stage {
+            position: relative;
+            width: 100%;
+            overflow-x: hidden;
+        }
+
+        .view-page {
+            width: 100%;
+            will-change: transform, opacity;
+        }
+
+        @keyframes slideInFromRight {
+            from {
+                opacity: 0;
+                transform: translate3d(34px, 0, 0);
+            }
+            to {
+                opacity: 1;
+                transform: translate3d(0, 0, 0);
+            }
+        }
+
+        @keyframes slideInFromLeft {
+            from {
+                opacity: 0;
+                transform: translate3d(-34px, 0, 0);
+            }
+            to {
+                opacity: 1;
+                transform: translate3d(0, 0, 0);
+            }
+        }
+
+        .slide-from-right {
+            animation: slideInFromRight 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        .slide-from-left {
+            animation: slideInFromLeft 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
         .side-drawer-backdrop {
             position: fixed;
             inset: 0;
-            background: rgba(3, 6, 14, 0.52);
-            backdrop-filter: blur(8px);
-            -webkit-backdrop-filter: blur(8px);
+            background: rgba(3, 6, 14, 0.58);
             z-index: 350;
             display: flex;
             justify-content: flex-start;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.24s ease;
+        }
+
+        .side-drawer-backdrop.open {
+            opacity: 1;
+            pointer-events: auto;
         }
 
         .side-drawer {
@@ -124,18 +162,24 @@
             min-width: 210px;
             max-width: 260px;
             height: 100%;
-            background: linear-gradient(165deg, rgba(255, 255, 255, 0.16) 0%, rgba(18, 25, 42, 0.72) 100%);
+            background: linear-gradient(165deg, rgba(28, 38, 62, 0.94) 0%, rgba(14, 20, 35, 0.96) 100%);
             border-right: 1px solid var(--glass-border);
             padding: 20px 14px;
             display: flex;
             flex-direction: column;
             gap: 10px;
             box-shadow:
-                12px 0 36px rgba(0, 0, 0, 0.55),
-                inset -1px 0 0 rgba(255, 255, 255, 0.12),
+                10px 0 30px rgba(0, 0, 0, 0.50),
                 inset 0 1px 0 var(--glass-highlight);
-            backdrop-filter: blur(26px) saturate(190%);
-            -webkit-backdrop-filter: blur(26px) saturate(190%);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            transform: translate3d(-100%, 0, 0);
+            transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+            will-change: transform;
+        }
+
+        .side-drawer-backdrop.open .side-drawer {
+            transform: translate3d(0, 0, 0);
         }
 
         .side-drawer-top {
@@ -163,12 +207,12 @@
             border-radius: 9px;
             cursor: pointer;
             font-size: 13px;
-            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25);
         }
 
         .side-menu-btn {
             width: 100%;
-            background: linear-gradient(180deg, rgba(255, 255, 255, 0.13) 0%, rgba(255, 255, 255, 0.05) 100%);
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0.05) 100%);
             border: 1px solid rgba(255, 255, 255, 0.18);
             color: #ffffff;
             border-radius: 14px;
@@ -180,27 +224,22 @@
             align-items: center;
             gap: 10px;
             text-align: left;
-            box-shadow:
-                0 6px 16px rgba(0, 0, 0, 0.22),
-                inset 0 1px 0 rgba(255, 255, 255, 0.28);
-            backdrop-filter: blur(14px);
-            -webkit-backdrop-filter: blur(14px);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24);
             transition: transform 0.16s ease, border-color 0.2s ease, background 0.2s ease;
         }
 
         .side-menu-btn i {
-            color: #ff9d2e;
+            color: #60a5fa;
             width: 18px;
             text-align: center;
         }
 
         .side-menu-btn:hover {
-            background: linear-gradient(180deg, rgba(255, 255, 255, 0.20) 0%, rgba(255, 255, 255, 0.08) 100%);
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.18) 0%, rgba(255, 255, 255, 0.08) 100%);
             border-color: rgba(96, 165, 250, 0.72);
             transform: translateX(2px);
         }
 
-        /* LOGO DKVCX SPEEDSHOP (PNG) */
         .brand-logo {
             text-align: center;
             user-select: none;
@@ -215,10 +254,9 @@
             max-width: 240px;
             object-fit: contain;
             display: block;
-            filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.45));
+            filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.40));
         }
 
-        /* BANNER HERO (HANYA GAMBAR BANNER) */
         .hero-banner {
             position: relative;
             width: calc(100% - 28px);
@@ -229,26 +267,23 @@
             background: url('banner.png') center/cover no-repeat;
             border: 1px solid var(--glass-border);
             box-shadow:
-                0 16px 36px rgba(0, 0, 0, 0.45),
+                0 12px 28px rgba(0, 0, 0, 0.40),
                 inset 0 1px 0 var(--glass-highlight);
         }
 
-        /* SEARCH BAR LIQUID GLASS */
         .search-section {
             padding: 14px 14px 8px;
         }
         .search-box {
             display: flex;
             align-items: center;
-            background: linear-gradient(180deg, rgba(255, 255, 255, 0.13) 0%, rgba(255, 255, 255, 0.06) 100%);
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.11) 0%, rgba(255, 255, 255, 0.05) 100%);
             border: 1px solid var(--glass-border);
             border-radius: 18px;
             padding: 10px 15px;
             box-shadow:
-                0 8px 20px rgba(0, 0, 0, 0.25),
-                inset 0 1px 0 rgba(255, 255, 255, 0.28);
-            backdrop-filter: var(--glass-blur);
-            -webkit-backdrop-filter: var(--glass-blur);
+                0 6px 16px rgba(0, 0, 0, 0.22),
+                inset 0 1px 0 rgba(255, 255, 255, 0.24);
         }
         .search-box i {
             color: var(--text-gray);
@@ -267,7 +302,6 @@
             color: rgba(241, 245, 249, 0.52);
         }
 
-        /* FILTER PILLS LIQUID GLASS */
         .filter-pills {
             display: flex;
             justify-content: center;
@@ -283,9 +317,7 @@
             cursor: pointer;
             background: rgba(255, 255, 255, 0.08);
             color: rgba(248, 250, 252, 0.78);
-            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24);
-            backdrop-filter: blur(14px);
-            -webkit-backdrop-filter: blur(14px);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22);
             transition: all 0.2s ease;
         }
         .pill-btn.active {
@@ -293,11 +325,10 @@
             border-color: rgba(191, 219, 254, 0.68);
             color: #ffffff;
             box-shadow:
-                0 6px 18px rgba(37, 99, 235, 0.38),
-                inset 0 1px 0 rgba(255, 255, 255, 0.55);
+                0 6px 16px rgba(37, 99, 235, 0.34),
+                inset 0 1px 0 rgba(255, 255, 255, 0.50);
         }
 
-        /* PRODUCT GRID */
         .product-grid {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
@@ -306,7 +337,7 @@
         }
 
         .product-card {
-            background: linear-gradient(165deg, rgba(255, 255, 255, 0.13) 0%, rgba(255, 255, 255, 0.05) 100%);
+            background: linear-gradient(165deg, rgba(32, 43, 68, 0.78) 0%, rgba(18, 25, 42, 0.84) 100%);
             border: 1px solid var(--card-border);
             border-radius: 22px;
             padding: 11px;
@@ -314,11 +345,9 @@
             flex-direction: column;
             justify-content: space-between;
             box-shadow:
-                0 12px 28px rgba(0, 0, 0, 0.32),
+                0 10px 22px rgba(0, 0, 0, 0.28),
                 inset 0 1px 0 var(--glass-highlight);
-            backdrop-filter: var(--glass-blur);
-            -webkit-backdrop-filter: var(--glass-blur);
-            transition: transform 0.2s ease, border-color 0.2s ease;
+            transition: transform 0.18s ease, border-color 0.18s ease;
         }
         .product-card:active {
             transform: scale(0.98);
@@ -368,9 +397,9 @@
             justify-content: center;
             gap: 6px;
             box-shadow:
-                0 6px 16px rgba(37, 99, 235, 0.34),
-                inset 0 1px 0 rgba(255, 255, 255, 0.5);
-            transition: filter 0.18s ease, transform 0.15s ease;
+                0 5px 14px rgba(37, 99, 235, 0.30),
+                inset 0 1px 0 rgba(255, 255, 255, 0.48);
+            transition: filter 0.16s ease, transform 0.14s ease;
         }
         .btn-detail:hover {
             filter: brightness(1.06);
@@ -379,7 +408,6 @@
             transform: scale(0.97);
         }
 
-        /* DETAIL PAGE */
         .detail-view {
             padding: 8px 14px 22px;
         }
@@ -393,36 +421,33 @@
             overflow: hidden;
             margin-bottom: 14px;
             box-shadow:
-                0 14px 32px rgba(0, 0, 0, 0.38),
+                0 12px 26px rgba(0, 0, 0, 0.34),
                 inset 0 1px 0 var(--glass-highlight);
         }
         .main-slider img {
             width: 100%;
             height: 100%;
             object-fit: cover;
+            transition: opacity 0.2s ease;
         }
         .slide-counter {
             position: absolute;
             top: 12px;
             right: 12px;
-            background: rgba(255, 255, 255, 0.16);
-            border: 1px solid rgba(255, 255, 255, 0.28);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
+            background: rgba(15, 23, 42, 0.72);
+            border: 1px solid rgba(255, 255, 255, 0.25);
             padding: 4px 11px;
             border-radius: 999px;
             font-size: 12px;
             font-weight: 600;
-            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28);
         }
         .slider-arrow {
             position: absolute;
             top: 50%;
             transform: translateY(-50%);
-            background: rgba(255, 255, 255, 0.16);
-            border: 1px solid rgba(255, 255, 255, 0.28);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
+            background: rgba(15, 23, 42, 0.72);
+            border: 1px solid rgba(255, 255, 255, 0.25);
             color: white;
             width: 34px;
             height: 34px;
@@ -431,7 +456,7 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.38);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.30);
         }
         .slider-arrow.prev { left: 12px; }
         .slider-arrow.next { right: 12px; }
@@ -451,12 +476,11 @@
             cursor: pointer;
             opacity: 0.65;
             transition: 0.2s ease;
-            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25);
         }
         .thumb-box.active {
             border-color: #60a5fa;
             opacity: 1;
-            box-shadow: 0 0 16px rgba(59, 130, 246, 0.38);
+            box-shadow: 0 0 14px rgba(59, 130, 246, 0.35);
         }
         .thumb-box img {
             width: 100%;
@@ -465,17 +489,15 @@
         }
 
         .detail-info {
-            background: linear-gradient(165deg, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0.05) 100%);
+            background: linear-gradient(165deg, rgba(32, 43, 68, 0.78) 0%, rgba(18, 25, 42, 0.84) 100%);
             border: 1px solid var(--glass-border);
             border-radius: 22px;
             padding: 18px 16px;
             text-align: center;
             margin-bottom: 22px;
             box-shadow:
-                0 10px 26px rgba(0, 0, 0, 0.28),
+                0 10px 22px rgba(0, 0, 0, 0.26),
                 inset 0 1px 0 var(--glass-highlight);
-            backdrop-filter: var(--glass-blur);
-            -webkit-backdrop-filter: var(--glass-blur);
         }
         .detail-title {
             font-size: 21px;
@@ -509,9 +531,7 @@
             align-items: center;
             justify-content: center;
             gap: 8px;
-            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.30);
-            backdrop-filter: blur(14px);
-            -webkit-backdrop-filter: blur(14px);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.26);
         }
         .btn-buy-now {
             background: linear-gradient(180deg, rgba(59, 130, 246, 0.94) 0%, rgba(29, 78, 216, 0.94) 100%);
@@ -527,11 +547,10 @@
             justify-content: center;
             gap: 8px;
             box-shadow:
-                0 8px 20px rgba(37, 99, 235, 0.36),
-                inset 0 1px 0 rgba(255, 255, 255, 0.52);
+                0 6px 18px rgba(37, 99, 235, 0.34),
+                inset 0 1px 0 rgba(255, 255, 255, 0.50);
         }
 
-        /* CART PAGE */
         .cart-view {
             padding: 8px 14px 25px;
         }
@@ -542,15 +561,13 @@
             margin-bottom: 16px;
             padding: 14px 16px;
             border-radius: 20px;
-            background: linear-gradient(165deg, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0.05) 100%);
+            background: linear-gradient(165deg, rgba(32, 43, 68, 0.78) 0%, rgba(18, 25, 42, 0.84) 100%);
             border: 1px solid var(--glass-border);
             box-shadow: inset 0 1px 0 var(--glass-highlight);
-            backdrop-filter: var(--glass-blur);
-            -webkit-backdrop-filter: var(--glass-blur);
         }
         .cart-header-title i {
             font-size: 26px;
-            color: #ffa438;
+            color: #60a5fa;
         }
         .cart-header-title h2 {
             font-size: 18px;
@@ -568,7 +585,7 @@
             margin-bottom: 18px;
         }
         .cart-item {
-            background: linear-gradient(165deg, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0.05) 100%);
+            background: linear-gradient(165deg, rgba(32, 43, 68, 0.78) 0%, rgba(18, 25, 42, 0.84) 100%);
             border: 1px solid var(--card-border);
             border-radius: 18px;
             padding: 11px;
@@ -577,10 +594,8 @@
             justify-content: space-between;
             position: relative;
             box-shadow:
-                0 8px 22px rgba(0, 0, 0, 0.25),
-                inset 0 1px 0 rgba(255, 255, 255, 0.28);
-            backdrop-filter: var(--glass-blur);
-            -webkit-backdrop-filter: var(--glass-blur);
+                0 8px 18px rgba(0, 0, 0, 0.22),
+                inset 0 1px 0 rgba(255, 255, 255, 0.24);
         }
         .cart-item-left {
             display: flex;
@@ -603,7 +618,7 @@
         .cart-item-info .price {
             font-size: 14px;
             font-weight: 700;
-            color: #ffa438;
+            color: #60a5fa;
         }
         .qty-badge {
             font-size: 11px;
@@ -621,7 +636,6 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25);
         }
         .btn-remove-item:hover {
             color: #ff6b6b;
@@ -629,16 +643,14 @@
         }
 
         .cart-summary-box {
-            background: linear-gradient(165deg, rgba(255, 255, 255, 0.13) 0%, rgba(255, 255, 255, 0.05) 100%);
+            background: linear-gradient(165deg, rgba(32, 43, 68, 0.78) 0%, rgba(18, 25, 42, 0.84) 100%);
             border: 1px solid var(--card-border);
             border-radius: 20px;
             padding: 16px;
             margin-bottom: 16px;
             box-shadow:
-                0 10px 26px rgba(0, 0, 0, 0.28),
+                0 8px 20px rgba(0, 0, 0, 0.24),
                 inset 0 1px 0 var(--glass-highlight);
-            backdrop-filter: var(--glass-blur);
-            -webkit-backdrop-filter: var(--glass-blur);
         }
         .cart-summary-box h3 {
             font-size: 15px;
@@ -665,15 +677,15 @@
             font-weight: 700;
         }
         .summary-total span:last-child {
-            color: #ffa438;
+            color: #60a5fa;
             font-size: 17px;
         }
 
         .btn-checkout {
             width: 100%;
-            background: linear-gradient(180deg, rgba(255, 159, 46, 0.94) 0%, rgba(235, 112, 0, 0.94) 100%);
+            background: linear-gradient(180deg, rgba(59, 130, 246, 0.94) 0%, rgba(29, 78, 216, 0.94) 100%);
             color: #ffffff;
-            border: 1px solid rgba(255, 214, 153, 0.6);
+            border: 1px solid rgba(191, 219, 254, 0.65);
             border-radius: 16px;
             padding: 14px;
             font-size: 15px;
@@ -685,8 +697,8 @@
             gap: 8px;
             margin-bottom: 10px;
             box-shadow:
-                0 8px 22px rgba(37, 99, 235, 0.36),
-                inset 0 1px 0 rgba(255, 255, 255, 0.52);
+                0 6px 18px rgba(37, 99, 235, 0.34),
+                inset 0 1px 0 rgba(255, 255, 255, 0.50);
         }
         .btn-clear-cart {
             width: 100%;
@@ -702,29 +714,24 @@
             align-items: center;
             justify-content: center;
             gap: 8px;
-            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25);
-            backdrop-filter: blur(14px);
-            -webkit-backdrop-filter: blur(14px);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22);
         }
 
-        /* ABOUT VIEW */
         .about-view {
             padding: 14px 14px 24px;
         }
         .about-card {
-            background: linear-gradient(165deg, rgba(255, 255, 255, 0.13) 0%, rgba(255, 255, 255, 0.05) 100%);
+            background: linear-gradient(165deg, rgba(32, 43, 68, 0.78) 0%, rgba(18, 25, 42, 0.84) 100%);
             border: 1px solid var(--card-border);
             border-radius: 24px;
             padding: 22px 18px;
             text-align: center;
             box-shadow:
-                0 14px 34px rgba(0, 0, 0, 0.35),
+                0 12px 28px rgba(0, 0, 0, 0.30),
                 inset 0 1px 0 var(--glass-highlight);
-            backdrop-filter: var(--glass-blur);
-            -webkit-backdrop-filter: var(--glass-blur);
         }
         .about-card h2 {
-            color: #ffa438;
+            color: #60a5fa;
             margin-bottom: 12px;
             font-size: 18px;
         }
@@ -754,9 +761,7 @@
             justify-content: center;
             gap: 7px;
             text-decoration: none;
-            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24);
             transition: transform 0.16s ease, background 0.2s ease;
         }
         .social-link-btn.wa {
@@ -764,8 +769,8 @@
             border-color: rgba(191, 219, 254, 0.65);
             color: #ffffff;
             box-shadow:
-                0 6px 18px rgba(37, 99, 235, 0.35),
-                inset 0 1px 0 rgba(255, 255, 255, 0.52);
+                0 6px 16px rgba(37, 99, 235, 0.32),
+                inset 0 1px 0 rgba(255, 255, 255, 0.50);
         }
         .social-link-btn:hover {
             transform: translateY(-1px);
@@ -775,15 +780,14 @@
             background: linear-gradient(180deg, rgba(96, 165, 250, 0.98) 0%, rgba(37, 99, 235, 0.98) 100%);
         }
 
-        /* BOTTOM NAVIGATION FLOATING LIQUID GLASS CAPSULE */
         .bottom-nav {
             position: fixed;
             bottom: 12px;
             left: 50%;
-            transform: translateX(-50%);
+            transform: translate3d(-50%, 0, 0);
             width: calc(100% - 28px);
             max-width: 452px;
-            background: linear-gradient(180deg, rgba(255, 255, 255, 0.16) 0%, rgba(20, 28, 46, 0.72) 100%);
+            background: linear-gradient(180deg, rgba(30, 41, 66, 0.86) 0%, rgba(16, 23, 39, 0.90) 100%);
             border: 1px solid var(--glass-border);
             border-radius: 26px;
             display: flex;
@@ -791,10 +795,10 @@
             padding: 9px 6px;
             z-index: 200;
             box-shadow:
-                0 14px 34px rgba(0, 0, 0, 0.48),
+                0 12px 28px rgba(0, 0, 0, 0.44),
                 inset 0 1px 0 var(--glass-highlight);
-            backdrop-filter: blur(26px) saturate(195%);
-            -webkit-backdrop-filter: blur(26px) saturate(195%);
+            backdrop-filter: var(--glass-blur-light);
+            -webkit-backdrop-filter: var(--glass-blur-light);
         }
         .nav-item {
             background: transparent;
@@ -810,7 +814,10 @@
             width: 31%;
             padding: 5px 4px;
             border-radius: 18px;
-            transition: all 0.2s ease;
+            transition: background-color 0.22s ease, color 0.22s ease, border-color 0.22s ease, transform 0.16s ease;
+        }
+        .nav-item:active {
+            transform: scale(0.95);
         }
         .nav-item i {
             font-size: 18px;
@@ -818,9 +825,9 @@
         .nav-item.active {
             color: var(--text-white);
             font-weight: 600;
-            background: rgba(255, 255, 255, 0.14);
-            border-color: rgba(255, 255, 255, 0.24);
-            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.36);
+            background: rgba(59, 130, 246, 0.22);
+            border-color: rgba(147, 197, 253, 0.34);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28);
         }
         .nav-badge {
             position: absolute;
@@ -834,16 +841,15 @@
             padding: 1px 6px;
             border-radius: 10px;
             display: none;
-            box-shadow: 0 3px 10px rgba(37, 99, 235, 0.45);
+            box-shadow: 0 3px 8px rgba(37, 99, 235, 0.40);
         }
 
-        /* TOAST NOTIFICATION LIQUID GLASS */
         .toast {
             position: fixed;
             bottom: 86px;
             left: 50%;
-            transform: translateX(-50%);
-            background: rgba(34, 197, 94, 0.28);
+            transform: translate3d(-50%, 8px, 0);
+            background: rgba(22, 101, 52, 0.90);
             border: 1px solid rgba(134, 239, 172, 0.48);
             color: #ffffff;
             padding: 10px 18px;
@@ -853,15 +859,14 @@
             z-index: 999;
             opacity: 0;
             pointer-events: none;
-            transition: opacity 0.3s ease;
+            transition: opacity 0.25s ease, transform 0.25s ease;
             box-shadow:
-                0 10px 24px rgba(0, 0, 0, 0.4),
-                inset 0 1px 0 rgba(255, 255, 255, 0.45);
-            backdrop-filter: blur(18px) saturate(180%);
-            -webkit-backdrop-filter: blur(18px) saturate(180%);
+                0 8px 20px rgba(0, 0, 0, 0.35),
+                inset 0 1px 0 rgba(255, 255, 255, 0.38);
         }
         .toast.show {
             opacity: 1;
+            transform: translate3d(-50%, 0, 0);
         }
 
         .hidden {
@@ -872,8 +877,7 @@
 <body>
 
 <div class="app-container">
-    <!-- SIDE DRAWER SETENGAH LAYAR DI KIRI -->
-    <div class="side-drawer-backdrop hidden" id="sideDrawerBackdrop" onclick="closeSideDrawer(event)">
+    <div class="side-drawer-backdrop" id="sideDrawerBackdrop" onclick="closeSideDrawer(event)">
         <aside class="side-drawer" onclick="event.stopPropagation()">
             <div class="side-drawer-top">
                 <span class="side-drawer-title">MENU</span>
@@ -892,7 +896,6 @@
         </aside>
     </div>
 
-    <!-- HEADER -->
     <header>
         <button class="header-btn" id="headerLeftBtn" onclick="handleHeaderLeft()">
             <i class="fas fa-bars" id="headerIcon"></i>
@@ -903,123 +906,113 @@
         <div style="width: 35px;"></div>
     </header>
 
-    <!-- 1. HALAMAN CATALOG -->
-    <div id="view-catalog">
-        <div class="hero-banner"></div>
+    <div class="view-stage">
+        <div id="view-catalog" class="view-page">
+            <div class="hero-banner"></div>
 
-        <div class="search-section">
-            <div class="search-box">
-                <i class="fas fa-search"></i>
-                <input type="text" id="searchInput" placeholder="search part" onkeyup="filterProducts()">
+            <div class="search-section">
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="searchInput" placeholder="search part" onkeyup="filterProducts()">
+                </div>
+            </div>
+
+            <div class="filter-pills">
+                <button class="pill-btn active" id="pill-all" onclick="setCategory('all')">All</button>
+                <button class="pill-btn" id="pill-herex" onclick="setCategory('herex')">Herex Only</button>
+            </div>
+
+            <div class="product-grid" id="productGrid"></div>
+        </div>
+
+        <div id="view-detail" class="detail-view view-page hidden">
+            <div class="main-slider">
+                <span class="slide-counter" id="slideCounter">1/2</span>
+                <button class="slider-arrow prev" onclick="changeSlide(-1)"><i class="fas fa-chevron-left"></i></button>
+                <img id="detailMainImg" src="" alt="Product Image">
+                <button class="slider-arrow next" onclick="changeSlide(1)"><i class="fas fa-chevron-right"></i></button>
+            </div>
+
+            <div class="thumb-row" id="thumbRow"></div>
+
+            <div class="detail-info">
+                <h2 class="detail-title" id="detailTitle">Elegy Front Bumper</h2>
+                <p class="detail-price-text">Harga Part : <span id="detailPrice">Rp 350.000</span></p>
+            </div>
+
+            <div class="detail-actions">
+                <button class="btn-add-cart" onclick="addToCartFromDetail()">
+                    <i class="fas fa-shopping-cart"></i> Keranjang
+                </button>
+                <button class="btn-buy-now" onclick="buyNowWhatsApp()">
+                    <i class="fas fa-shopping-cart"></i> Beli Sekarang
+                </button>
             </div>
         </div>
 
-        <div class="filter-pills">
-            <button class="pill-btn active" id="pill-all" onclick="setCategory('all')">All</button>
-            <button class="pill-btn" id="pill-herex" onclick="setCategory('herex')">Herex Only</button>
-        </div>
+        <div id="view-cart" class="cart-view view-page hidden">
+            <div class="cart-header-title">
+                <i class="fas fa-shopping-cart"></i>
+                <div>
+                    <h2>Keranjang Belanja</h2>
+                    <p>Periksa kembali item sebelum checkout</p>
+                </div>
+            </div>
 
-        <div class="product-grid" id="productGrid">
-            <!-- Item produk di-render lewat JavaScript -->
-        </div>
-    </div>
+            <div class="cart-list" id="cartList"></div>
 
-    <!-- 2. HALAMAN DETAIL PRODUK -->
-    <div id="view-detail" class="detail-view hidden">
-        <div class="main-slider">
-            <span class="slide-counter" id="slideCounter">1/2</span>
-            <button class="slider-arrow prev" onclick="changeSlide(-1)"><i class="fas fa-chevron-left"></i></button>
-            <img id="detailMainImg" src="" alt="Product Image">
-            <button class="slider-arrow next" onclick="changeSlide(1)"><i class="fas fa-chevron-right"></i></button>
-        </div>
+            <div class="cart-summary-box" id="cartSummaryBox">
+                <h3>Ringkasan Belanja</h3>
+                <div class="summary-row">
+                    <span>Total Item (<span id="summaryCountText">0</span>)</span>
+                    <span id="summaryCountNum">0</span>
+                </div>
+                <div class="summary-row">
+                    <span>Subtotal</span>
+                    <span id="summarySubtotal">Rp 0</span>
+                </div>
+                <div class="summary-divider"></div>
+                <div class="summary-total">
+                    <span>Total Pembayaran</span>
+                    <span id="summaryTotal">Rp 0</span>
+                </div>
+            </div>
 
-        <div class="thumb-row" id="thumbRow">
-            <!-- Thumbnail di-render lewat JavaScript -->
-        </div>
-
-        <div class="detail-info">
-            <h2 class="detail-title" id="detailTitle">Elegy Front Bumper</h2>
-            <p class="detail-price-text">Harga Part : <span id="detailPrice">Rp 350.000</span></p>
-        </div>
-
-        <div class="detail-actions">
-            <button class="btn-add-cart" onclick="addToCartFromDetail()">
-                <i class="fas fa-shopping-cart"></i> Keranjang
+            <button class="btn-checkout" id="btnCheckout" onclick="checkoutWhatsApp()">
+                <i class="fas fa-shopping-cart"></i> Checkout &gt;
             </button>
-            <button class="btn-buy-now" onclick="buyNowWhatsApp()">
-                <i class="fas fa-shopping-cart"></i> Beli Sekarang
+            <button class="btn-clear-cart" id="btnClearCart" onclick="clearCart()">
+                <i class="fas fa-trash-alt"></i> Kosongkan Keranjang
             </button>
         </div>
-    </div>
 
-    <!-- 3. HALAMAN KERANJANG -->
-    <div id="view-cart" class="cart-view hidden">
-        <div class="cart-header-title">
-            <i class="fas fa-shopping-cart"></i>
-            <div>
-                <h2>Keranjang Belanja</h2>
-                <p>Periksa kembali item sebelum checkout</p>
+        <div id="view-about" class="about-view view-page hidden">
+            <div class="about-card">
+                <h2>DKVCX SPEEDSHOP</h2>
+                <p>website katalog part dkvcx, pilih part yang kamu suka, masukkan ke keranjang dan checkout. part yang kamu inginkan tidak ada di katalog? request ke admin, klik whatsapp dibawah</p>
+
+                <div class="social-links-grid">
+                    <a class="social-link-btn wa" id="linkWhatsApp" href="#" target="_blank" rel="noopener noreferrer">
+                        <i class="fab fa-whatsapp"></i> WhatsApp
+                    </a>
+                    <a class="social-link-btn" id="linkTikTok" href="#" target="_blank" rel="noopener noreferrer">
+                        <i class="fab fa-tiktok"></i> TikTok
+                    </a>
+                    <a class="social-link-btn" id="linkWaChannel" href="#" target="_blank" rel="noopener noreferrer">
+                        <i class="fab fa-whatsapp"></i> Saluran WA
+                    </a>
+                    <a class="social-link-btn" id="linkYouTube" href="#" target="_blank" rel="noopener noreferrer">
+                        <i class="fab fa-youtube"></i> YouTube
+                    </a>
+                </div>
+
+                <button class="btn-detail" onclick="switchView('catalog')">Lihat Katalog</button>
             </div>
-        </div>
-
-        <div class="cart-list" id="cartList">
-            <!-- List item keranjang di-render lewat JavaScript -->
-        </div>
-
-        <div class="cart-summary-box" id="cartSummaryBox">
-            <h3>Ringkasan Belanja</h3>
-            <div class="summary-row">
-                <span>Total Item (<span id="summaryCountText">0</span>)</span>
-                <span id="summaryCountNum">0</span>
-            </div>
-            <div class="summary-row">
-                <span>Subtotal</span>
-                <span id="summarySubtotal">Rp 0</span>
-            </div>
-            <div class="summary-divider"></div>
-            <div class="summary-total">
-                <span>Total Pembayaran</span>
-                <span id="summaryTotal">Rp 0</span>
-            </div>
-        </div>
-
-        <button class="btn-checkout" id="btnCheckout" onclick="checkoutWhatsApp()">
-            <i class="fas fa-shopping-cart"></i> Checkout &gt;
-        </button>
-        <button class="btn-clear-cart" id="btnClearCart" onclick="clearCart()">
-            <i class="fas fa-trash-alt"></i> Kosongkan Keranjang
-        </button>
-    </div>
-
-    <!-- 4. HALAMAN ABOUT -->
-    <div id="view-about" class="about-view hidden">
-        <div class="about-card">
-            <h2>DKVCX SPEEDSHOP</h2>
-            <p>website katalog part dkvcx, pilih part yang kamu suka, masukkan ke keranjang dan checkout. part yang kamu inginkan tidak ada di katalog? request ke admin, klik whatsapp dibawah</p>
-
-            <div class="social-links-grid">
-                <a class="social-link-btn wa" id="linkWhatsApp" href="#" target="_blank" rel="noopener noreferrer">
-                    <i class="fab fa-whatsapp"></i> WhatsApp
-                </a>
-                <a class="social-link-btn" id="linkTikTok" href="#" target="_blank" rel="noopener noreferrer">
-                    <i class="fab fa-tiktok"></i> TikTok
-                </a>
-                <a class="social-link-btn" id="linkWaChannel" href="#" target="_blank" rel="noopener noreferrer">
-                    <i class="fab fa-whatsapp"></i> Saluran WA
-                </a>
-                <a class="social-link-btn" id="linkYouTube" href="#" target="_blank" rel="noopener noreferrer">
-                    <i class="fab fa-youtube"></i> YouTube
-                </a>
-            </div>
-
-            <button class="btn-detail" onclick="switchView('catalog')">Lihat Katalog</button>
         </div>
     </div>
 
-    <!-- TOAST NOTIFIKASI -->
     <div class="toast" id="toastMsg">Produk ditambahkan ke keranjang!</div>
 
-    <!-- BOTTOM NAVIGATION -->
     <nav class="bottom-nav">
         <button class="nav-item active" id="nav-catalog" onclick="switchView('catalog')">
             <i class="fas fa-th-large"></i>
@@ -1038,19 +1031,12 @@
 </div>
 
 <script>
-    // ==========================================
-    // KONFIGURASI NOMOR WHATSAPP ADMIN & LINK SOSMED
-    // Sesuaikan link TikTok, Saluran WA, dan YouTube dengan milik Anda
-    // ==========================================
     const ADMIN_WHATSAPP = "628977448687";
     const REQUEST_WA_TEXT = "Req part? langsungsung kirim foto dan tanya harga, usahakan jangan spam";
     const TIKTOK_URL = "https://www.tiktok.com/@dkvcxspdshp?_r=1&_t=ZS-9C5RumindRt";
     const WHATSAPP_CHANNEL_URL = "https://whatsapp.com/channel/0029VbCIZVQFSAswGeqn393K";
     const YOUTUBE_URL = "https://youtube.com/@kodikovcx?si=qEJvraT06AKbN7h1";
 
-    // ==========================================
-    // DATA PRODUK (Disisakan 1 produk; gunakan file .png untuk gambar)
-    // ==========================================
     const products = [
         {
             id: 1,
@@ -1064,14 +1050,19 @@
         }
     ];
 
-    // STATE APLIKASI
     let currentView = 'catalog';
     let currentCategory = 'all';
     let selectedProduct = null;
     let currentSlideIndex = 0;
     let cart = JSON.parse(localStorage.getItem('dkvcx_cart')) || [];
 
-    // ATUR TAUTAN DI MENU ABOUT
+    const viewOrder = {
+        catalog: 0,
+        detail: 1,
+        cart: 2,
+        about: 3
+    };
+
     function initSocialLinks() {
         const waLink = `https://wa.me/${ADMIN_WHATSAPP}?text=${encodeURIComponent(REQUEST_WA_TEXT)}`;
         document.getElementById('linkWhatsApp').href = waLink;
@@ -1080,29 +1071,26 @@
         document.getElementById('linkYouTube').href = YOUTUBE_URL;
     }
 
-    // SIDE DRAWER KIRI (SETENGAH LAYAR)
     function toggleSideDrawer() {
         const backdrop = document.getElementById('sideDrawerBackdrop');
-        backdrop.classList.toggle('hidden');
+        backdrop.classList.toggle('open');
     }
 
     function closeSideDrawer(event) {
         if (event.target.id === 'sideDrawerBackdrop') {
-            document.getElementById('sideDrawerBackdrop').classList.add('hidden');
+            document.getElementById('sideDrawerBackdrop').classList.remove('open');
         }
     }
 
     function openMenuFromDrawer(targetView) {
-        document.getElementById('sideDrawerBackdrop').classList.add('hidden');
+        document.getElementById('sideDrawerBackdrop').classList.remove('open');
         switchView(targetView);
     }
 
-    // FORMAT RUPIAH
     function formatRupiah(angka) {
         return "Rp " + angka.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
     }
 
-    // RENDER KATALOG PRODUK
     function renderProducts() {
         const grid = document.getElementById('productGrid');
         const keyword = document.getElementById('searchInput').value.toLowerCase();
@@ -1144,17 +1132,28 @@
         renderProducts();
     }
 
-    // NAVIGASI HALAMAN
     function switchView(viewName) {
+        const prevView = currentView;
+        const direction = (viewOrder[viewName] ?? 0) >= (viewOrder[prevView] ?? 0)
+            ? 'slide-from-right'
+            : 'slide-from-left';
+
         currentView = viewName;
-        document.getElementById('view-catalog').classList.add('hidden');
-        document.getElementById('view-detail').classList.add('hidden');
-        document.getElementById('view-cart').classList.add('hidden');
-        document.getElementById('view-about').classList.add('hidden');
 
-        document.getElementById('view-' + viewName).classList.remove('hidden');
+        const allViews = ['catalog', 'detail', 'cart', 'about'];
+        allViews.forEach(v => {
+            const el = document.getElementById('view-' + v);
+            el.classList.add('hidden');
+            el.classList.remove('slide-from-right', 'slide-from-left');
+        });
 
-        // Update ikon header (garis 3 buka drawer di catalog, panah kembali di halaman lain)
+        const targetEl = document.getElementById('view-' + viewName);
+        targetEl.classList.remove('hidden');
+        void targetEl.offsetWidth;
+        if (prevView !== viewName) {
+            targetEl.classList.add(direction);
+        }
+
         const headerIcon = document.getElementById('headerIcon');
         if (viewName === 'catalog') {
             headerIcon.className = 'fas fa-bars';
@@ -1162,7 +1161,6 @@
             headerIcon.className = 'fas fa-chevron-left';
         }
 
-        // Update active state bottom nav
         document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
         if (viewName === 'catalog' || viewName === 'detail') {
             document.getElementById('nav-catalog').classList.add('active');
@@ -1173,7 +1171,7 @@
             document.getElementById('nav-about').classList.add('active');
         }
 
-        window.scrollTo(0, 0);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
     function handleHeaderLeft() {
@@ -1184,7 +1182,6 @@
         }
     }
 
-    // BUKA HALAMAN DETAIL PRODUK
     function openDetail(productId) {
         selectedProduct = products.find(p => p.id === productId);
         if (!selectedProduct) return;
@@ -1222,7 +1219,6 @@
         updateSlider();
     }
 
-    // FUNGSI BELI SEKARANG -> LANGSUNG KE WHATSAPP ADMIN
     function buyNowWhatsApp() {
         if (!selectedProduct) return;
         const pesan = `Halo min, mau buy part:\n\n` +
@@ -1233,7 +1229,6 @@
         window.open(waUrl, '_blank');
     }
 
-    // FUNGSI TAMBAH KE KERANJANG -> MASUK MENU KERANJANG
     function addToCartFromDetail() {
         if (!selectedProduct) return;
 
@@ -1252,10 +1247,9 @@
 
         saveCart();
         showToast("Produk masuk ke keranjang!");
-        switchView('cart'); // Otomatis pindah ke menu keranjang
+        switchView('cart');
     }
 
-    // SIMPAN & UPDATE BADGE KERANJANG
     function saveCart() {
         localStorage.setItem('dkvcx_cart', JSON.stringify(cart));
         updateCartBadge();
@@ -1272,7 +1266,6 @@
         }
     }
 
-    // RENDER MENU KERANJANG
     function renderCart() {
         const cartList = document.getElementById('cartList');
         const summaryBox = document.getElementById('cartSummaryBox');
@@ -1342,7 +1335,6 @@
         renderCart();
     }
 
-    // FUNGSI CHECKOUT -> KE WHATSAPP DENGAN LIST PRODUK, HARGA MASING-MASING & TOTAL SEMUA
     function checkoutWhatsApp() {
         if (cart.length === 0) return;
 
@@ -1371,7 +1363,6 @@
         }, 2000);
     }
 
-    // INISIALISASI AWAL
     initSocialLinks();
     renderProducts();
     updateCartBadge();
