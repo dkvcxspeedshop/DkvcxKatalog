@@ -1210,6 +1210,75 @@
             text-overflow: ellipsis;
         }
 
+    
+        .detail-share-bar {
+            margin-top: 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .btn-share-part {
+            width: 100%;
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.06) 100%);
+            color: #ffffff;
+            border: 1px solid rgba(147, 197, 253, 0.45);
+            border-radius: 16px;
+            padding: 12px 14px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            box-shadow:
+                0 6px 18px rgba(0, 0, 0, 0.25),
+                inset 0 1px 0 rgba(255, 255, 255, 0.34);
+            transition: transform 0.16s ease, background 0.2s ease, border-color 0.2s ease;
+        }
+        .btn-share-part:hover {
+            background: linear-gradient(180deg, rgba(59, 130, 246, 0.28) 0%, rgba(29, 78, 216, 0.18) 100%);
+            border-color: rgba(147, 197, 253, 0.75);
+        }
+        .btn-share-part:active {
+            transform: scale(0.98);
+        }
+        .share-link-box {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(7, 11, 20, 0.55);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            border-radius: 14px;
+            padding: 8px 10px;
+        }
+        .share-link-input {
+            flex: 1;
+            min-width: 0;
+            background: transparent;
+            border: none;
+            color: #93c5fd;
+            font-size: 11.5px;
+            outline: none;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .btn-copy-share-url {
+            background: rgba(59, 130, 246, 0.26);
+            border: 1px solid rgba(147, 197, 253, 0.45);
+            color: #ffffff;
+            border-radius: 10px;
+            padding: 6px 10px;
+            font-size: 11.5px;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            flex-shrink: 0;
+        }
+
     </style>
 </head>
 <body>
@@ -1252,10 +1321,10 @@
         <div class="hero-banner" id="heroBanner">
             <div class="hero-banner-track" id="heroBannerTrack">
                 <div class="hero-banner-slide">
-                    <img src="banner.webp" alt="Banner 1" alt="Banner 1" loading="lazy" decoding="async">>
+                    <img src="banner.png" alt="Banner 1"alt="Banner 1" loading="lazy" decoding="async">>
                 </div>
                 <div class="hero-banner-slide">
-                    <img src="banner2.webp" alt="Banner 2" alt="Banner 2" loading="lazy" decoding="async">>
+                    <img src="banner2.png" alt="Banner 2"alt="Banner 2" loading="lazy" decoding="async">>
                 </div>
             </div>
             <div class="hero-banner-dots" id="heroBannerDots">
@@ -1307,6 +1376,18 @@
             <button class="btn-buy-now" onclick="buyNowWhatsApp()">
                 <i class="fas fa-shopping-cart"></i> Beli Sekarang
             </button>
+        </div>
+
+        <div class="detail-share-bar">
+            <button type="button" class="btn-share-part" onclick="shareSelectedPart()">
+                <i class="fas fa-share-alt"></i> Share Link Part
+            </button>
+            <div class="share-link-box" id="shareLinkBox">
+                <input type="text" class="share-link-input" id="shareLinkInput" readonly aria-label="Link langsung ke part">
+                <button type="button" class="btn-copy-share-url" id="btnCopyShareUrl" onclick="copyPartShareLink()">
+                    <i class="fas fa-copy"></i> Salin
+                </button>
+            </div>
         </div>
     </div>
 
@@ -1884,8 +1965,90 @@
     }
 
     // BUKA HALAMAN DETAIL PRODUK
-    function openDetail(productId) {
-        selectedProduct = products.find(p => p.id === productId);
+    function getPartShareUrl(product) {
+        if (!product) return window.location.href;
+        try {
+            const url = new URL(window.location.href);
+            url.searchParams.set('part', String(product.id));
+            url.hash = 'detail';
+            return url.toString();
+        } catch (err) {
+            return `${window.location.href.split('#')[0]}?part=${encodeURIComponent(product.id)}#detail`;
+        }
+    }
+
+    function syncPartQueryInUrl(productId) {
+        try {
+            const url = new URL(window.location.href);
+            if (productId !== null && productId !== undefined) {
+                url.searchParams.set('part', String(productId));
+            } else {
+                url.searchParams.delete('part');
+            }
+            history.replaceState({ view: currentView, partId: productId || null }, '', url.toString());
+        } catch (err) {}
+    }
+
+    function updateShareLinkDisplay() {
+        const inputEl = document.getElementById('shareLinkInput');
+        if (!inputEl || !selectedProduct) return;
+        inputEl.value = getPartShareUrl(selectedProduct);
+    }
+
+    async function copyTextToClipboard(text) {
+        if (navigator.clipboard && window.isSecureContext) {
+            await navigator.clipboard.writeText(text);
+            return true;
+        }
+        const tempInput = document.createElement('input');
+        tempInput.value = text;
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        tempInput.setSelectionRange(0, 99999);
+        const ok = document.execCommand('copy');
+        document.body.removeChild(tempInput);
+        return ok;
+    }
+
+    async function copyPartShareLink() {
+        if (!selectedProduct) return;
+        const shareUrl = getPartShareUrl(selectedProduct);
+        updateShareLinkDisplay();
+        try {
+            const copied = await copyTextToClipboard(shareUrl);
+            showToast(copied ? "Link part disalin!" : "Silakan salin link dari kolom");
+        } catch (err) {
+            showToast("Silakan salin link dari kolom");
+        }
+    }
+
+    async function shareSelectedPart() {
+        if (!selectedProduct) return;
+        const shareUrl = getPartShareUrl(selectedProduct);
+        updateShareLinkDisplay();
+        const priceText = formatRupiah(getEffectivePrice(selectedProduct));
+        const shareText = `Lihat part ${selectedProduct.name} (${priceText}) di DKVCX Speedshop:`;
+
+        if (navigator.share) {
+            try {
+                await navigator.share({
+                    title: `${selectedProduct.name} - DKVCX Speedshop`,
+                    text: shareText,
+                    url: shareUrl
+                });
+                showToast("Link part dibagikan!");
+                return;
+            } catch (err) {
+                if (err && err.name === 'AbortError') return;
+            }
+        }
+
+        await copyPartShareLink();
+    }
+
+    function openDetail(productId, options = {}) {
+        const { syncUrl = true } = options;
+        selectedProduct = products.find(p => p.id === Number(productId) || String(p.id) === String(productId));
         if (!selectedProduct) return;
 
         currentSlideIndex = 0;
@@ -1899,8 +2062,25 @@
             document.getElementById('detailPrice').innerText = formatRupiah(effectivePrice);
         }
 
+        updateShareLinkDisplay();
         updateSlider();
         switchView('detail');
+        if (syncUrl) {
+            syncPartQueryInUrl(selectedProduct.id);
+        }
+    }
+
+    function checkDirectPartLinkOnLoad() {
+        try {
+            const params = new URLSearchParams(window.location.search);
+            const partParam = params.get('part');
+            if (partParam) {
+                const found = products.find(p => String(p.id) === String(partParam));
+                if (found) {
+                    openDetail(found.id, { syncUrl: false });
+                }
+            }
+        } catch (err) {}
     }
 
     function updateSlider() {
@@ -2126,6 +2306,7 @@
     renderProducts();
     updateCartBadge();
     restartBannerAutoSlide();
+    checkDirectPartLinkOnLoad();
 </script>
 
 </body>
