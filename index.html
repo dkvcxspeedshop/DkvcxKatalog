@@ -1320,150 +1320,150 @@
     </header>
 
     <div class="view-stage" id="viewStage">
-    <!-- 1. HALAMAN CATALOG -->
-    <div id="view-catalog" class="view-page">
-        <div class="hero-banner" id="heroBanner">
-            <div class="hero-banner-track" id="heroBannerTrack">
-                <div class="hero-banner-slide">
-                    <img src="banner.webp" alt="Banner 1" loading="eager" decoding="async">
+        <!-- 1. HALAMAN CATALOG -->
+        <div id="view-catalog" class="view-page">
+            <div class="hero-banner" id="heroBanner">
+                <div class="hero-banner-track" id="heroBannerTrack">
+                    <div class="hero-banner-slide">
+                        <img src="banner.webp" alt="Banner 1" loading="eager" decoding="async">
+                    </div>
+                    <div class="hero-banner-slide">
+                        <img src="banner2.webp" alt="Banner 2" loading="lazy" decoding="async">
+                    </div>
                 </div>
-                <div class="hero-banner-slide">
-                    <img src="banner2.webp" alt="Banner 2" loading="lazy" decoding="async">
+                <div class="hero-banner-dots" id="heroBannerDots">
+                    <button type="button" class="hero-banner-dot active" onclick="goToBannerSlide(0)" aria-label="Banner 1"></button>
+                    <button type="button" class="hero-banner-dot" onclick="goToBannerSlide(1)" aria-label="Banner 2"></button>
                 </div>
             </div>
-            <div class="hero-banner-dots" id="heroBannerDots">
-                <button type="button" class="hero-banner-dot active" onclick="goToBannerSlide(0)" aria-label="Banner 1"></button>
-                <button type="button" class="hero-banner-dot" onclick="goToBannerSlide(1)" aria-label="Banner 2"></button>
+
+            <div class="search-section">
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="searchInput" placeholder="search part" onkeyup="filterProducts()">
+                </div>
+            </div>
+
+            <div class="filter-pills">
+                <button class="pill-btn active" id="pill-all" onclick="setCategory('all')">All Part</button>
+                <button class="pill-btn" id="pill-herex" onclick="setCategory('herex')">Part Herex</button>
+                <button class="pill-btn" id="pill-matic" onclick="setCategory('matic')">Part Matic</button>
+            </div>
+
+            <div class="product-grid" id="productGrid">
+                <!-- Item produk di-render lewat JavaScript -->
             </div>
         </div>
 
-        <div class="search-section">
-            <div class="search-box">
-                <i class="fas fa-search"></i>
-                <input type="text" id="searchInput" placeholder="search part" onkeyup="filterProducts()">
+        <!-- 2. HALAMAN DETAIL PRODUK -->
+        <div id="view-detail" class="detail-view view-page hidden">
+            <div class="main-slider">
+                <span class="slide-counter" id="slideCounter">1/2</span>
+                <button class="slider-arrow prev" onclick="changeSlide(-1)"><i class="fas fa-chevron-left"></i></button>
+                <img id="detailMainImg" src="" alt="Product Image" onclick="openImageLightbox()" title="Ketuk untuk melihat ukuran asli">
+                <button class="slider-arrow next" onclick="changeSlide(1)"><i class="fas fa-chevron-right"></i></button>
+            </div>
+
+            <div class="thumb-row" id="thumbRow">
+                <!-- Thumbnail di-render lewat JavaScript -->
+            </div>
+
+            <div class="detail-info">
+                <h2 class="detail-title" id="detailTitle">Elegy Front Bumper</h2>
+                <p class="detail-price-text">Harga Part : <span id="detailPrice">Rp 350.000</span></p>
+            </div>
+
+            <div class="detail-actions">
+                <button class="btn-add-cart" onclick="addToCartFromDetail()">
+                    <i class="fas fa-shopping-cart"></i> Keranjang
+                </button>
+                <button class="btn-buy-now" onclick="buyNowWhatsApp()">
+                    <i class="fas fa-shopping-cart"></i> Beli Sekarang
+                </button>
+            </div>
+
+            <div class="detail-share-bar">
+                <button type="button" class="btn-share-part" onclick="openSharePartModal()">
+                    <i class="fas fa-share-alt"></i> Share Part
+                </button>
             </div>
         </div>
 
-        <div class="filter-pills">
-            <button class="pill-btn active" id="pill-all" onclick="setCategory('all')">All Part</button>
-            <button class="pill-btn" id="pill-herex" onclick="setCategory('herex')">Part Herex</button>
-            <button class="pill-btn" id="pill-matic" onclick="setCategory('matic')">Part Matic</button>
-        </div>
+        <!-- 3. HALAMAN KERANJANG -->
+        <div id="view-cart" class="cart-view view-page hidden">
+            <div class="cart-header-title">
+                <i class="fas fa-shopping-cart"></i>
+                <div>
+                    <h2>Keranjang Belanja</h2>
+                    <p>Periksa kembali item sebelum checkout</p>
+                </div>
+            </div>
 
-        <div class="product-grid" id="productGrid">
-            <!-- Item produk di-render lewat JavaScript -->
-        </div>
-    </div>
+            <div class="cart-list" id="cartList">
+                <!-- List item keranjang di-render lewat JavaScript -->
+            </div>
 
-    <!-- 2. HALAMAN DETAIL PRODUK -->
-    <div id="view-detail" class="detail-view view-page hidden">
-        <div class="main-slider">
-            <span class="slide-counter" id="slideCounter">1/2</span>
-            <button class="slider-arrow prev" onclick="changeSlide(-1)"><i class="fas fa-chevron-left"></i></button>
-            <img id="detailMainImg" src="" alt="Product Image" onclick="openImageLightbox()" title="Ketuk untuk melihat ukuran asli">
-            <button class="slider-arrow next" onclick="changeSlide(1)"><i class="fas fa-chevron-right"></i></button>
-        </div>
+            <div class="cart-summary-box" id="cartSummaryBox">
+                <h3>Ringkasan Belanja</h3>
+                <div class="summary-row">
+                    <span>Total Item (<span id="summaryCountText">0</span>)</span>
+                    <span id="summaryCountNum">0</span>
+                </div>
+                <div class="summary-row">
+                    <span>Subtotal</span>
+                    <span id="summarySubtotal">Rp 0</span>
+                </div>
+                <div class="summary-divider"></div>
+                <div class="summary-total">
+                    <span>Total Pembayaran</span>
+                    <span id="summaryTotal">Rp 0</span>
+                </div>
+            </div>
 
-        <div class="thumb-row" id="thumbRow">
-            <!-- Thumbnail di-render lewat JavaScript -->
-        </div>
-
-        <div class="detail-info">
-            <h2 class="detail-title" id="detailTitle">Elegy Front Bumper</h2>
-            <p class="detail-price-text">Harga Part : <span id="detailPrice">Rp 350.000</span></p>
-        </div>
-
-        <div class="detail-actions">
-            <button class="btn-add-cart" onclick="addToCartFromDetail()">
-                <i class="fas fa-shopping-cart"></i> Keranjang
+            <button class="btn-checkout" id="btnCheckout" onclick="checkoutWhatsApp()">
+                <i class="fas fa-shopping-cart"></i> Checkout &gt;
             </button>
-            <button class="btn-buy-now" onclick="buyNowWhatsApp()">
-                <i class="fas fa-shopping-cart"></i> Beli Sekarang
+            <button class="btn-clear-cart" id="btnClearCart" onclick="clearCart()">
+                <i class="fas fa-trash-alt"></i> Kosongkan Keranjang
             </button>
         </div>
 
-        <div class="detail-share-bar">
-            <button type="button" class="btn-share-part" onclick="openSharePartModal()">
-                <i class="fas fa-share-alt"></i> Share Part
-            </button>
-        </div>
-    </div>
+        <!-- 4. HALAMAN ABOUT -->
+        <div id="view-about" class="about-view view-page hidden">
+            <div class="about-card">
+                <h2>DKVCX SPEEDSHOP</h2>
+                <p>website katalog part dkvcx, pilih part yang kamu suka, masukkan ke keranjang dan checkout. part yang kamu inginkan tidak ada di katalog? request ke admin, klik whatsapp dibawah</p>
 
-    <!-- 3. HALAMAN KERANJANG -->
-    <div id="view-cart" class="cart-view view-page hidden">
-        <div class="cart-header-title">
-            <i class="fas fa-shopping-cart"></i>
-            <div>
-                <h2>Keranjang Belanja</h2>
-                <p>Periksa kembali item sebelum checkout</p>
+                <div class="social-links-grid">
+                    <a class="social-link-btn wa" id="linkWhatsApp" href="#" target="_blank" rel="noopener noreferrer">
+                        <i class="fab fa-whatsapp"></i> WhatsApp
+                    </a>
+                    <a class="social-link-btn" id="linkTikTok" href="#" target="_blank" rel="noopener noreferrer">
+                        <i class="fab fa-tiktok"></i> TikTok
+                    </a>
+                    <a class="social-link-btn" id="linkWaChannel" href="#" target="_blank" rel="noopener noreferrer">
+                        <i class="fab fa-whatsapp"></i> Saluran WA
+                    </a>
+                    <a class="social-link-btn" id="linkYouTube" href="#" target="_blank" rel="noopener noreferrer">
+                        <i class="fab fa-youtube"></i> YouTube
+                    </a>
+                </div>
+
+                <button class="btn-detail" onclick="switchView('catalog')">Lihat Katalog</button>
             </div>
         </div>
 
-        <div class="cart-list" id="cartList">
-            <!-- List item keranjang di-render lewat JavaScript -->
+        <!-- 5. HALAMAN DISKON -->
+        <div id="view-discount" class="discount-view view-page hidden">
+            <div class="discount-header-card">
+                <i class="fas fa-tags"></i>
+                <div>
+                    <h2>Info Diskon Part</h2>
+                    <p>Harga spesial part pilihan hari ini</p>
+                </div>
+            </div>
+            <div id="discountContent"></div>
         </div>
-
-        <div class="cart-summary-box" id="cartSummaryBox">
-            <h3>Ringkasan Belanja</h3>
-            <div class="summary-row">
-                <span>Total Item (<span id="summaryCountText">0</span>)</span>
-                <span id="summaryCountNum">0</span>
-            </div>
-            <div class="summary-row">
-                <span>Subtotal</span>
-                <span id="summarySubtotal">Rp 0</span>
-            </div>
-            <div class="summary-divider"></div>
-            <div class="summary-total">
-                <span>Total Pembayaran</span>
-                <span id="summaryTotal">Rp 0</span>
-            </div>
-        </div>
-
-        <button class="btn-checkout" id="btnCheckout" onclick="checkoutWhatsApp()">
-            <i class="fas fa-shopping-cart"></i> Checkout &gt;
-        </button>
-        <button class="btn-clear-cart" id="btnClearCart" onclick="clearCart()">
-            <i class="fas fa-trash-alt"></i> Kosongkan Keranjang
-        </button>
-    </div>
-
-    <!-- 4. HALAMAN ABOUT -->
-    <div id="view-about" class="about-view view-page hidden">
-        <div class="about-card">
-            <h2>DKVCX SPEEDSHOP</h2>
-            <p>website katalog part dkvcx, pilih part yang kamu suka, masukkan ke keranjang dan checkout. part yang kamu inginkan tidak ada di katalog? request ke admin, klik whatsapp dibawah</p>
-
-            <div class="social-links-grid">
-                <a class="social-link-btn wa" id="linkWhatsApp" href="#" target="_blank" rel="noopener noreferrer">
-                    <i class="fab fa-whatsapp"></i> WhatsApp
-                </a>
-                <a class="social-link-btn" id="linkTikTok" href="#" target="_blank" rel="noopener noreferrer">
-                    <i class="fab fa-tiktok"></i> TikTok
-                </a>
-                <a class="social-link-btn" id="linkWaChannel" href="#" target="_blank" rel="noopener noreferrer">
-                    <i class="fab fa-whatsapp"></i> Saluran WA
-                </a>
-                <a class="social-link-btn" id="linkYouTube" href="#" target="_blank" rel="noopener noreferrer">
-                    <i class="fab fa-youtube"></i> YouTube
-                </a>
-            </div>
-
-            <button class="btn-detail" onclick="switchView('catalog')">Lihat Katalog</button>
-        </div>
-    </div>
-    </div>
-
-    <!-- 5. HALAMAN DISKON -->
-    <div id="view-discount" class="discount-view view-page hidden">
-        <div class="discount-header-card">
-            <i class="fas fa-tags"></i>
-            <div>
-                <h2>Info Diskon Part</h2>
-                <p>Harga spesial part pilihan hari ini</p>
-            </div>
-        </div>
-        <div id="discountContent"></div>
     </div>
 
     <!-- MODAL PILIHAN SHARE WHATSAPP -->
@@ -1642,7 +1642,7 @@
     }
 
     function getEffectivePrice(product) {
-        return hasActiveDiscount(product) ? product.discountPrice : product.price;
+        return hasActiveDiscount(product) ? product.discountPrice : Number(product.price || 0);
     }
 
     function getDiscountPercent(product) {
@@ -1654,7 +1654,13 @@
     let currentCategory = 'all';
     let selectedProduct = null;
     let currentSlideIndex = 0;
-    let cart = JSON.parse(localStorage.getItem('dkvcx_cart')) || [];
+    let cart = [];
+
+    try {
+        cart = JSON.parse(localStorage.getItem('dkvcx_cart')) || [];
+    } catch (err) {
+        cart = [];
+    }
 
     function initSocialLinks() {
         const waLink = `https://wa.me/${ADMIN_WHATSAPP}?text=${encodeURIComponent(REQUEST_WA_TEXT)}`;
@@ -1716,23 +1722,27 @@
     }
 
     function formatRupiah(angka) {
-        return "Rp " + angka.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+        const num = Number(angka) || 0;
+        return "Rp " + num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
     }
 
     let categoryAnimTimer = null;
 
     function renderProducts(animateCards = false) {
         const grid = document.getElementById('productGrid');
-        const keyword = document.getElementById('searchInput').value.toLowerCase();
+        const keyword = (document.getElementById('searchInput').value || '').toLowerCase();
         grid.innerHTML = '';
 
         const filtered = products.filter(p => {
-            const matchCat = currentCategory === 'all' || p.category === currentCategory;
-            const matchSearch = p.name.toLowerCase().includes(keyword);
+            if (!p || !p.name) return false;
+            const cat = (p.category || 'all').toLowerCase();
+            const matchCat = currentCategory === 'all' || cat === currentCategory;
+            const matchSearch = String(p.name).toLowerCase().includes(keyword);
             return matchCat && matchSearch;
         });
 
         filtered.forEach((product, idx) => {
+            const thumbSrc = Array.isArray(product.images) && product.images.length > 0 ? product.images[0] : '';
             const card = document.createElement('div');
             card.className = animateCards ? 'product-card card-animate' : 'product-card';
             if (animateCards) {
@@ -1740,8 +1750,8 @@
             }
             card.innerHTML = `
                 <div>
-                    <div class="product-img-wrap" onclick="openDetail(${product.id})" style="cursor:pointer;">
-                        <img src="${product.images[0]}" alt="${product.name}">
+                    <div class="product-img-wrap" onclick="openDetail(${JSON.stringify(product.id)})" style="cursor:pointer;">
+                        <img src="${thumbSrc}" alt="${product.name}">
                     </div>
                     <div class="product-name">${product.name}</div>
                     ${hasActiveDiscount(product) ? `
@@ -1753,7 +1763,7 @@
                         <div class="product-price">${formatRupiah(product.price)}</div>
                     `}
                 </div>
-                <button class="btn-detail" onclick="openDetail(${product.id})">
+                <button class="btn-detail" onclick="openDetail(${JSON.stringify(product.id)})">
                     Detail <i class="fas fa-chevron-right" style="font-size:11px;"></i>
                 </button>
             `;
@@ -1781,11 +1791,11 @@
     let lightboxHideTimer = null;
 
     function openImageLightbox() {
-        if (!selectedProduct || !selectedProduct.images || !selectedProduct.images.length) return;
+        if (!selectedProduct || !Array.isArray(selectedProduct.images) || !selectedProduct.images.length) return;
         const backdrop = document.getElementById('imageLightboxBackdrop');
         const imgEl = document.getElementById('imageLightboxImg');
         const capEl = document.getElementById('imageLightboxCaption');
-        const currentImg = selectedProduct.images[currentSlideIndex];
+        const currentImg = selectedProduct.images[currentSlideIndex] || selectedProduct.images[0];
 
         if (lightboxHideTimer) {
             clearTimeout(lightboxHideTimer);
@@ -1916,6 +1926,10 @@
             prevEl.classList.remove('view-enter-right', 'view-enter-left', 'view-enter-soft');
         }
 
+        if (viewName !== 'detail') {
+            syncPartQueryInUrl(null);
+        }
+
         if (!fromPopState && !isHandlingPopState) {
             try {
                 if (prevView === 'catalog' && viewName !== 'catalog') {
@@ -1995,12 +2009,13 @@
 
         activeItems.forEach(product => {
             const pct = getDiscountPercent(product);
+            const thumbSrc = Array.isArray(product.images) && product.images.length > 0 ? product.images[0] : '';
             const card = document.createElement('div');
             card.className = 'product-card';
             card.innerHTML = `
                 <div>
-                    <div class="product-img-wrap" onclick="openDetail(${product.id})" style="cursor:pointer;">
-                        <img src="${product.images[0]}" alt="${product.name}">
+                    <div class="product-img-wrap" onclick="openDetail(${JSON.stringify(product.id)})" style="cursor:pointer;">
+                        <img src="${thumbSrc}" alt="${product.name}">
                     </div>
                     <span class="discount-badge-tag">Diskon ${pct}%</span>
                     <div class="product-name">${product.name}</div>
@@ -2009,7 +2024,7 @@
                         <span class="price-discounted">${formatRupiah(product.discountPrice)}</span>
                     </div>
                 </div>
-                <button class="btn-detail" onclick="openDetail(${product.id})">
+                <button class="btn-detail" onclick="openDetail(${JSON.stringify(product.id)})">
                     Detail <i class="fas fa-chevron-right" style="font-size:11px;"></i>
                 </button>
             `;
@@ -2027,7 +2042,7 @@
     }
 
     function getPartPhotoUrl(product) {
-        if (!product || !product.images || !product.images.length) return '';
+        if (!product || !Array.isArray(product.images) || !product.images.length) return '';
         const imgPath = product.images[currentSlideIndex] || product.images[0];
         try {
             return new URL(imgPath, window.location.href).toString();
@@ -2082,7 +2097,8 @@
         const nameEl = document.getElementById('waSharePartName');
         const linkEl = document.getElementById('waShareLinkText');
 
-        photoEl.src = selectedProduct.images[currentSlideIndex] || selectedProduct.images[0];
+        const imgs = Array.isArray(selectedProduct.images) ? selectedProduct.images : [];
+        photoEl.src = imgs[currentSlideIndex] || imgs[0] || '';
         photoEl.alt = selectedProduct.name;
         nameEl.textContent = selectedProduct.name;
         linkEl.textContent = getPartShareUrl(selectedProduct);
@@ -2106,7 +2122,7 @@
 
     function openDetail(productId, options = {}) {
         const { syncUrl = true } = options;
-        selectedProduct = products.find(p => p.id === Number(productId) || String(p.id) === String(productId));
+        selectedProduct = products.find(p => p && (p.id === Number(productId) || String(p.id) === String(productId)));
         if (!selectedProduct) return;
 
         currentSlideIndex = 0;
@@ -2134,10 +2150,10 @@
             const namaParam = params.get('nama');
             let found = null;
             if (partParam) {
-                found = products.find(p => String(p.id) === String(partParam));
+                found = products.find(p => p && String(p.id) === String(partParam));
             }
             if (!found && namaParam) {
-                found = products.find(p => slugifyPartName(p.name) === slugifyPartName(namaParam));
+                found = products.find(p => p && slugifyPartName(p.name) === slugifyPartName(namaParam));
             }
             if (found) {
                 openDetail(found.id, { syncUrl: false });
@@ -2146,8 +2162,9 @@
     }
 
     function updateSlider() {
-        const imgs = selectedProduct.images;
-        document.getElementById('detailMainImg').src = imgs[currentSlideIndex];
+        if (!selectedProduct) return;
+        const imgs = Array.isArray(selectedProduct.images) && selectedProduct.images.length > 0 ? selectedProduct.images : [''];
+        document.getElementById('detailMainImg').src = imgs[currentSlideIndex] || '';
         document.getElementById('slideCounter').innerText = `${currentSlideIndex + 1}/${imgs.length}`;
 
         const thumbRow = document.getElementById('thumbRow');
@@ -2165,6 +2182,7 @@
     }
 
     function changeSlide(step) {
+        if (!selectedProduct || !Array.isArray(selectedProduct.images) || !selectedProduct.images.length) return;
         const total = selectedProduct.images.length;
         currentSlideIndex = (currentSlideIndex + step + total) % total;
         updateSlider();
@@ -2184,6 +2202,7 @@
     function addToCartFromDetail() {
         if (!selectedProduct) return;
         const finalPrice = getEffectivePrice(selectedProduct);
+        const thumbSrc = Array.isArray(selectedProduct.images) && selectedProduct.images.length > 0 ? selectedProduct.images[0] : '';
 
         const existingIndex = cart.findIndex(item => item.id === selectedProduct.id && item.price === finalPrice);
         if (existingIndex > -1) {
@@ -2193,7 +2212,7 @@
                 id: selectedProduct.id,
                 name: selectedProduct.name,
                 price: finalPrice,
-                image: selectedProduct.images[0],
+                image: thumbSrc,
                 qty: 1
             });
         }
@@ -2204,7 +2223,9 @@
     }
 
     function saveCart() {
-        localStorage.setItem('dkvcx_cart', JSON.stringify(cart));
+        try {
+            localStorage.setItem('dkvcx_cart', JSON.stringify(cart));
+        } catch (err) {}
         updateCartBadge();
     }
 
